@@ -280,6 +280,35 @@ header p {
     color: #ffd166;
 }
 
+.threat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.threat-card {
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.threat-card h3 {
+    margin-bottom: 8px;
+    color: #ffd166;
+    font-size: 1.15rem;
+}
+
+.threat-card p {
+    margin: 0;
+    text-align: left;
+}
+
+.threat-card p + p {
+    margin-top: 8px;
+}
+
 .brewery-images {
     display: grid;
     gap: 16px;
@@ -457,6 +486,7 @@ footer {
     header p { font-size: 1.2rem; }
     body { background-attachment: scroll; }
     .text-box { backdrop-filter: none; }
+    .threat-grid { grid-template-columns: 1fr; }
     
     .video-wrapper {
         border-radius: 15px;
@@ -638,6 +668,51 @@ footer {
         <section class="mechanic-section">
             <details class="mechanics-accordion">
                 <summary>
+                    <span class="accordion-title">Jobs — роботи та заробіток</span>
+                    <span class="accordion-arrow" aria-hidden="true">⌄</span>
+                </summary>
+                <div class="mechanic-content">
+                    <p>Чудесна механіка, щоб заробляти більше грошей під час гри!</p>
+                    <p>Механіка Jobs дозволяє отримувати додаткові гроші за звичні ігрові дії. За видобуток ресурсів чи будівництво ви одночасно отримуєте предмети та винагороду.</p>
+                    <ol class="steps">
+                        <li><span><strong>Обрати роботу:</strong> введіть команду <code>/jobs join</code>, відкрийте список доступних професій і оберіть потрібні.</span></li>
+                        <li><span><strong>Працювати у професії:</strong> одночасно можна мати до 3 робіт; наприклад, лісоруб заробляє на рубанні дерев, шахтар — на видобутку руди, а будівельник — на встановленні блоків.</span></li>
+                        <li><span><strong>Підвищувати рівень:</strong> з кожною виконаною дією майстерність роботи збільшується, а новий рівень приносить більшу винагороду та певну кількість очок.</span></li>
+                    </ol>
+                    <p class="mechanic-note"><strong>Приклад:</strong> якщо ви зрубали три стеки дерева, то крім самого дерева отримаєте гроші за роботу. Деревину можна забрати собі або продати на спавні.</p>
+                    <ul class="steps steps--unordered">
+                        <li><span><strong>Інші професії:</strong> окрім Лісоруба доступні, зокрема, Шахтар, Мисливець, Будівельник та інші роботи зі списку <code>/jobs join</code>.</span></li>
+                        <li><span><strong>Вихід із роботи:</strong> щоб залишити професію, введіть <code>/jobs leave НазваРоботи</code>; це знижує рівень майстерності в цій роботі.</span></li>
+                        <li><span><strong>Магазин очок:</strong> за кожен новий рівень може видаватися певна кількість очок — сума залежить від рівня; витратити очки можна в магазині за командою <code>/jobs shop</code>.</span></li>
+                    </ul>
+                    <p class="mechanic-note"><strong>Порада:</strong> обирайте до 3 професій, які відповідають вашим звичним заняттям, щоб стабільно отримувати винагороди під час гри.</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="mechanic-section">
+            <details class="mechanics-accordion">
+                <summary>
+                    <span class="accordion-title">Кастомні чари</span>
+                    <span class="accordion-arrow" aria-hidden="true">⌄</span>
+                </summary>
+                <div class="mechanic-content">
+                    <p>Цікава механіка, щоб зробити свої предмети кращими, але дорога.</p>
+                    <p>Кастомні чари дають змогу покращити зброю, інструменти та інші предмети нестандартними ефектами.</p>
+                    <ol class="steps">
+                        <li><span><strong>Створити чарувальний стіл:</strong> спочатку створіть спеціальний чарувальний стіл для отримання та накладення кастомних чарів.</span></li>
+                        <li><span><strong>Поставити книжкові полиці:</strong> розмістіть навколо стола багато книжкових полиць у кількох рядах, як для звичайного чарувального стола.</span></li>
+                        <li><span><strong>Підготувати предмет і ресурси:</strong> оберіть предмет, підготуйте дазурит і зберіть достатньо досвіду для зачарування.</span></li>
+                    </ol>
+                    <p class="mechanic-note"><strong>Додаткові чари:</strong> один предмет можна покращити кількома кастомними чарами. Можна зачаровувати окремі книжки і потім накладати їх на один предмет.</p>
+                    <p class="mechanic-note"><strong>Обмеження:</strong> на один предмет можна накласти максимум 3 кастомні чари, тому поєднання слід обирати уважно та перевіряти на практиці.</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="mechanic-section">
+            <details class="mechanics-accordion">
+                <summary>
                     <span class="accordion-title">Повітряна тривога</span>
                     <span class="accordion-arrow" aria-hidden="true">⌄</span>
                 </summary>
@@ -646,8 +721,34 @@ footer {
                     <ul class="steps steps--unordered">
                         <li><span><strong>Коли чекати:</strong> тривога починається раз на 14 ігрових днів. Перед нею ви отримаєте повідомлення.</span></li>
                         <li><span><strong>На початку:</strong> екран на кілька секунд потемніє, а персонаж тимчасово отримає дебафи.</span></li>
-                        <li><span><strong>Під час хвиль:</strong> на вашу голову падає декілька мобів, а також є шанс на те, що по вашому місту чи по вам прилетить шахед/каб.</span></li>
+                        <li><span><strong>Під час хвиль:</strong> на вашу голову падає декілька мобів, а також є шанс, що під час тривоги Шахед або КАБ націлиться на вас чи на ваше місто.</span></li>
                         <li><span><strong>Після тривоги:</strong> можна зібрати цінні ресурси, що випали з мобів.</span></li>
+                    </ul>
+                    <p class="mechanic-note"><strong>Підказка:</strong> Щоб дізнатися, скільки залишилося до повітряної тривоги, введіть команду <code>/bloodmoon show</code>. Обирайте укриття, куди моби не зможуть дістатися: вони дуже сильні.</p>
+
+                    <h3 class="drone-gallery-title">Шахеди та КАБи під час тривоги</h3>
+                    <div class="threat-grid">
+                        <article class="threat-card">
+                            <h3>Шахед</h3>
+                            <p><strong>Характеристика:</strong> базовий дрон із відносно великим шансом появи.</p>
+                            <p><strong>Загроза:</strong> наносить високий урон, а вибух має сильну потужність.</p>
+                            <p><strong>Відновлення території:</strong> приблизно 2–10 хвилин.</p>
+                        </article>
+                        <article class="threat-card">
+                            <h3>КАБ</h3>
+                            <p><strong>Характеристика:</strong> рідкісний дрон із невеликим шансом появи.</p>
+                            <p><strong>Загроза:</strong> наносить дуже сильний урон, а вибух потужніший за вибух Шахеда.</p>
+                            <p><strong>Відновлення території:</strong> приблизно 5–10 хвилин.</p>
+                        </article>
+                    </div>
+
+                    <ul class="steps steps--unordered">
+                        <li><span><strong>Коли з'являються:</strong> дрони прилітають тільки під час повітряної тривоги, коли до вас приходять ТЦК.</span></li>
+                        <li><span><strong>Кількість на мапі:</strong> одночасно активних дронів лише троє. Якщо на сервері перебуває декілька гравців, їхній приліт не гарантований саме до вас.</span></li>
+                        <li><span><strong>Як захиститися:</strong> ховайтеся в підземному укритті, а під час небезпеки прислухайтеся до звуку дрона.</span></li>
+                        <li><span><strong>Важливе про видимість:</strong> Шахед і КАБ мають темний колір, тому в темряві їх можна не помітити навіть поруч.</span></li>
+                        <li><span><strong>ППО:</strong> засоби ППО здатні збити й Шахед, і КАБ.</span></li>
+                        <li><span><strong>РЕБ:</strong> засоби РЕБ не працюють проти Шахеда та КАБа, бо вони не мають керування безпосередньо від гравця.</span></li>
                     </ul>
                     <p class="mechanic-note"><strong>Підказка:</strong> Щоб дізнатися, скільки залишилося до повітряної тривоги, введіть команду <code>/bloodmoon show</code>. Обирайте укриття, куди моби не зможуть дістатися: вони дуже сильні.</p>
                 </div>
@@ -696,6 +797,30 @@ footer {
                             <figcaption>Pisun-1</figcaption>
                         </figure>
                     </div>
+
+                    <h3 class="drone-gallery-title">ПВО та РЕБ</h3>
+                    <div class="threat-grid">
+                        <article class="threat-card">
+                            <h3>ПВО</h3>
+                            <p><strong>Характеристика:</strong> має 3 рівня покращень.</p>
+                            <p><strong>Захист:</strong> збиває дрони з певним шансом у радіусі своєї дії.</p>
+                            <p><strong>Потреби:</strong> час від часу поповнювати снарядами.</p>
+                        </article>
+                        <article class="threat-card">
+                            <h3>РЕБ</h3>
+                            <p><strong>Характеристика:</strong> має 3 рівня покращень.</p>
+                            <p><strong>Захист:</strong> затемнює екран гравця, який використовує FPV-дрон або Mavic.</p>
+                            <p><strong>Потреби:</strong> не потребує поповнення.</p>
+                        </article>
+                    </div>
+
+                    <p>Як ними користуватися:</p>
+                    <ol class="steps">
+                        <li><span>Спочатку купуємо ПВО чи РЕБ на спавні марсу.</span></li>
+                        <li><span>Тепер обираємо місце для розміщення нашого захисту.</span></li>
+                        <li><span>Після цього ми отримуємо мінімальний захист, який можна підвищити підвищивши рівень натиснувши правою кнопкою миші по ПВО або РЕБ.</span></li>
+                    </ol>
+                    <p>Все за 3 простих кроки ми отримали ефективний захист від звичайних дронів від гравців та дронів з повітряної тривоги!</p>
                 </div>
             </details>
         </section>
