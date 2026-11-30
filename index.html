@@ -81,7 +81,6 @@ header p {
     color: white;
 }
 
-/* --- ОНОВЛЕНИЙ СТИЛЬ ТАЙМЕРА (1 блок) --- */
 .timer-wrapper {
     display: flex;
     justify-content: center;
@@ -91,50 +90,49 @@ header p {
 .timer-box {
     background: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    padding: 15px 40px;
+    border-radius: 16px;
+    padding: 12px 24px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(5px);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 3px;
 }
 
 .timer-segment {
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 70px;
+    min-width: 50px;
 }
 
 .timer-number {
-    font-size: 2.8rem;
+    font-size: 2rem;
     font-weight: 800;
     color: #ffaa00;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
     line-height: 1;
-    font-variant-numeric: tabular-nums; /* Щоб цифри не смикалися */
+    font-variant-numeric: tabular-nums;
 }
 
 .timer-label {
-    font-size: 0.85rem;
+    font-size: 0.7rem;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 1px;
     opacity: 0.8;
-    margin-top: 8px;
+    margin-top: 6px;
 }
 
 .timer-colon {
-    font-size: 2.5rem;
+    font-size: 1.8rem;
     font-weight: 700;
     color: white;
     opacity: 0.5;
-    margin-bottom: 18px; /* Вирівнювання по центру цифр */
-    padding: 0 5px;
+    margin-bottom: 14px;
+    padding: 0 3px;
 }
-/* ------------------------- */
 
 .description {
     max-width: 850px;
@@ -216,6 +214,19 @@ footer {
     position: relative;
     z-index: 1;
     width: 100%;
+    color: white;
+}
+
+.footer-credit {
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.footer-credit:hover {
+    opacity: 0.75;
 }
 
 @media (max-width: 768px) {
@@ -242,16 +253,6 @@ footer {
         padding: 12px 22px;
         font-size: 1rem;
         min-width: 140px;
-    }
-    
-    .timer-box {
-        padding: 15px 20px;
-    }
-    .timer-number {
-        font-size: 2rem;
-    }
-    .timer-segment {
-        min-width: 50px;
     }
 }
 
@@ -283,7 +284,7 @@ footer {
         width: 100%;
         max-width: 300px;
     }
-    
+
     .timer-box {
         padding: 10px 15px;
     }
@@ -298,7 +299,7 @@ footer {
         margin-bottom: 14px;
     }
     .timer-label {
-        font-size: 0.7rem;
+        font-size: 0.65rem;
     }
 }
 </style>
@@ -338,14 +339,14 @@ footer {
         VolyaCraft — український політичний майнкрафт сервер, де можна створювати
         міста, нації, варити пиво, заробляти гроші, будувати рп споруди та багато іншого.
         <br><br>
-         <a href="https://discord.gg/Eek6hrQnk8" style="color: #ffaa00; font-weight: 600; box-shadow: #212121; ">Більше інформації у діскорді </a>
+        <a href="https://discord.gg/Eek6hrQnk8" style="color: #ffaa00; font-weight: 600;">Більше інформації у діскорді</a>
     </div>
 
     <h2>Айпі для гри</h2>
     
     <div class="ip-container">
         <div class="ip-box" onclick="copyIP('volyacraft.pp.ua')">
-            <span style="color: #ffaa00; font-weight: 700; ">Java</span><br>
+            <span style="color: #ffaa00; font-weight: 700;">Java</span><br>
             volyacraft.pp.ua
         </div>
 
@@ -366,7 +367,7 @@ footer {
 </div>
     
 <footer>
-    © 2025 - 2026 VolyaCraft | Created by A and I studio
+    © 2025 - 2026 VolyaCraft | Created by <a href="studio.html" class="footer-credit">A and I studio</a>
 </footer>
 
 <script>
@@ -401,24 +402,20 @@ function goToLauncher() {
     window.location.href = "launcher.html";
 }
 
-// ЛОГІКА ТАЙМЕРА (Години : Хвилини : Секунди)
 function updateTimer() {
     const now = new Date();
-    let targetDate = new Date(now.getFullYear(), 11, 15, 12, 0, 0); // 15 грудня 12:00
+    let targetDate = new Date(now.getFullYear(), 11, 15, 12, 0, 0);
 
-    // Якщо подія вже минула цього року, ставимо на наступний
     if (now > targetDate) {
         targetDate.setFullYear(now.getFullYear() + 1);
     }
 
     const diff = targetDate - now;
 
-    // Переводимо дні в загальну кількість годин
     const totalHours = Math.floor(diff / (1000 * 60 * 60));
     const minutes = Math.floor((diff / (1000 * 60)) % 60);
     const seconds = Math.floor((diff / 1000) % 60);
 
-    // Форматуємо з нулями попереду
     document.getElementById('hours').innerText = totalHours < 10 ? '0' + totalHours : totalHours;
     document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
     document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
